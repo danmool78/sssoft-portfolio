@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>삼은케미칼 장부·행정 화면 그림</title>
+<!-- 포트폴리오 카드용 화면 그림 (숫자 없이: 금액·수량 자리는 회색 막대로).
+     메뉴 이름은 실제 앱 코드에서 가져왔다 — 장부: sameun-pro web/src/App.tsx TABS, 행정: sameun-admin public/js/app.js ROUTES.
+     Chrome 헤드리스로 1280×800 캡처: ?ledger → public/shots/sameun-ledger-d.png, ?admin → public/shots/sameun-admin-d.png -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1280px;height:800px;font-family:Pretendard,sans-serif;background:#f4f6f9;color:#1f2937;overflow:hidden}
+.bar{display:inline-block;height:9px;border-radius:5px;background:#d5dbe3;vertical-align:middle}
+.bar.d{background:#b9c2ce}.bar.c{background:var(--c);opacity:.35}
+/* 장부 */
+.L{--c:#2563eb}
+.L header{height:58px;background:#1e3a8a;color:#fff;display:flex;align-items:center;gap:6px;padding:0 22px}
+.L header b{font-size:18px;margin-right:22px;letter-spacing:-.02em}
+.L header span{padding:8px 15px;border-radius:9px;font-size:15px;color:#c7d2fe}
+.L header span.on{background:#fff;color:#1e3a8a;font-weight:700}
+.L .main{display:grid;grid-template-columns:300px 1fr 330px;gap:14px;padding:16px;height:742px}
+.box{background:#fff;border:1px solid #e3e7ee;border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.box h4{font-size:14px;padding:13px 16px;border-bottom:1px solid #eef1f5;display:flex;align-items:center;gap:8px}
+.box h4 small{font-weight:500;color:#6b7280;font-size:12px}
+.search{margin:12px 14px 6px;height:36px;border:1px solid #d9dee6;border-radius:9px;padding:0 12px;display:flex;align-items:center;color:#9ca3af;font-size:13px}
+.row{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid #f2f4f7;font-size:14px}
+.row.sel{background:#eef3ff;box-shadow:inset 3px 0 0 var(--c)}
+.row .n{flex:1;white-space:nowrap;overflow:hidden}
+.tag{font-size:11.5px;padding:3px 8px;border-radius:6px;font-weight:700}
+.t1{background:#e0ecff;color:#1d4ed8}.t2{background:#fde8e8;color:#b91c1c}.t3{background:#dcfce7;color:#15803d}.t4{background:#fef3c7;color:#a16207}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{background:#f7f9fc;color:#6b7280;font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid #e9edf2}
+td{padding:11px 12px;border-bottom:1px solid #f2f4f7}
+.btns{display:flex;gap:8px;padding:12px 14px;border-top:1px solid #eef1f5;margin-top:auto;flex-wrap:wrap}
+.btn{padding:9px 14px;border-radius:9px;border:1px solid #d9dee6;font-size:13px;font-weight:600;background:#fff}
+.btn.p{background:var(--c);border-color:var(--c);color:#fff}
+.log{padding:6px 16px 10px;font-size:13px}
+.log div{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed #eef1f5}
+.dot{width:9px;height:9px;border-radius:50%;flex:none}
+/* 행정 */
+.A{--c:#0f766e;display:grid;grid-template-columns:232px 1fr;height:800px}
+.A nav{background:#0f2f2c;color:#cfe7e3;padding:18px 12px;font-size:14px}
+.A nav b{display:block;color:#fff;font-size:16px;padding:4px 10px 16px;letter-spacing:-.02em}
+.A nav .g{font-size:11.5px;color:#7fb3ab;padding:12px 10px 4px;letter-spacing:.04em}
+.A nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:8px}
+.A nav a.on{background:#14b8a6;color:#04201d;font-weight:700}
+.A nav a i{width:14px;height:14px;border-radius:4px;border:2px solid currentColor;opacity:.75}
+.A .main{padding:22px 26px;display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto 1fr 1fr;gap:16px}
+.A .top{grid-column:1/-1;display:flex;align-items:baseline;gap:12px}
+.A .top h2{font-size:24px;letter-spacing:-.02em}
+.A .top span{color:#6b7280;font-size:14px}
+.chk{padding:4px 16px 12px;font-size:14px}
+.chk div{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f2f4f7}
+.cb{width:18px;height:18px;border-radius:5px;border:2px solid #c4ccd6;flex:none}
+.cb.on{background:var(--c);border-color:var(--c)}
+.chk .done{color:#9ca3af;text-decoration:line-through}
+.chart{flex:1;display:flex;align-items:flex-end;gap:14px;padding:18px 22px 14px}
+.chart i{flex:1;border-radius:6px 6px 0 0;background:linear-gradient(#5eead4,#0f766e)}
+.chart i.o{background:linear-gradient(#cbd5e1,#94a3b8)}
+.mon{display:flex;justify-content:space-between;padding:0 22px 14px;color:#9ca3af;font-size:12px}
+</style>
+</head>
+<body>
+<script>
+const q = location.search, B = (w, k = '') => `<span class="bar ${k}" style="width:${w}px"></span>`;
+if (q.includes('admin')) {
+  const nav = [['대시보드',1],['업무'],['월 체크리스트'],['통화 메모'],['장부'],['경비장부'],['경영 분석'],['매입장부'],['임대료·관리비'],['유독물 관리대장'],['인사·급여'],['급여명세'],['직원관리'],['일용노무비'],['연차관리'],['관리'],['보험관리'],['각종 허가증'],['양식 출력'],[''],['설정·백업']];
+  const groups = new Set(['업무','장부','인사·급여','관리','']);
+  document.body.innerHTML = `<div class="A"><nav><b>삼은케미칼 통합행정</b>${nav.map(([t, on]) => groups.has(t) ? `<div class="g">${t}</div>` : `<a class="${on ? 'on' : ''}"><i></i>${t}</a>`).join('')}</nav>
+  <div class="main"><div class="top"><h2>대시보드</h2><span>이번 달 남은 일과 장부 요약</span></div>
+  <div class="box"><h4>월 체크리스트 <small>정기 지급 · 업무 일정</small></h4><div class="chk">${[['원천세 신고',1],['4대보험 납부',1],['정기 지급 · 자동이체 확인',0],['부가세 예정 신고 준비',0],['임대료 · 관리비 청구',0],['급여명세 출력',0],['보험 만기 확인',0]].map(([t, d]) => `<div><span class="cb ${d ? 'on' : ''}"></span><span class="${d ? 'done' : ''}" style="flex:1">${t}</span>${B(70)}</div>`).join('')}</div></div>
+  <div class="box"><h4>통화 메모 <small>후속 조치 기한</small></h4><div class="chk">${['거래처 견적 회신','택배 반품 처리','세무사 자료 요청','임대 호실 관리비 안내'].map((t, i) => `<div><span class="tag ${['t4','t1','t3','t1'][i]}">${['오늘','D-2','완료','D-5'][i]}</span><span style="flex:1">${t}</span>${B(60)}</div>`).join('')}</div></div>
+  <div class="box" style="grid-column:1/-1"><h4>경영 분석 <small>매출 · 영익 · 경비 (월별)</small></h4><div class="chart">${[46,58,52,70,64,78,72,84,80,92,88,96].map((h, i) => `<i class="${i % 3 === 2 ? 'o' : ''}" style="height:${h * 1.45}px"></i>`).join('')}</div><div class="mon">${['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'].map((m) => `<span>${m}</span>`).join('')}</div></div>
+  </div></div>`;
+} else {
+  const corps = [['가람상사',1],['한빛화학'],['누리산업'],['다온케미'],['바른과학'],['새봄실험'],['미래소재'],['푸른환경'],['소망교육'],['하늘테크'],['온누리공업']];
+  const kinds = [['매출','t1'],['매출','t1'],['수금','t3'],['매입','t2'],['매출','t1'],['지불','t4'],['매출','t1'],['매출','t1']];
+  document.body.innerHTML = `<div class="L"><header><b>삼은케미칼 장부</b>${['전표작성','판매조회','마감','견적관리','거래처관리','품목관리','환경설정'].map((t, i) => `<span class="${i ? '' : 'on'}">${t}</span>`).join('')}</header>
+  <div class="main">
+   <div class="box"><h4>거래처 <small>최근 작성 순</small></h4><div class="search">거래처 찾기 (이름 · 약칭)</div>${corps.map(([n, s]) => `<div class="row ${s ? 'sel' : ''}"><span class="n">${n}</span>${B(54)}</div>`).join('')}</div>
+   <div class="box"><h4>가람상사 전표 <small>매출 · 매입 · 수금 · 지불</small></h4><table><tr><th>날짜</th><th>구분</th><th>품목</th><th>합계</th><th>이익</th><th>계산서</th></tr>
+   ${kinds.map(([k, c], i) => `<tr style="${i ? '' : 'background:#eef3ff'}"><td>${B(48, 'd')}</td><td><span class="tag ${c}">${k}</span></td><td>${B(110 + (i * 37) % 60)}</td><td>${B(70, 'd')}</td><td>${k === '매출' ? B(46, 'c') : ''}</td><td>${k === '매출' || k === '매입' ? `<span class="tag ${i % 3 ? 't3' : 't4'}">${i % 3 ? '국세청 전송' : '미발행'}</span>` : ''}</td></tr>`).join('')}</table>
+   <div class="btns"><span class="btn p">새 전표</span><span class="btn">거래명세서 인쇄</span><span class="btn">메일 보내기</span><span class="btn">세금계산서 발행</span></div></div>
+   <div class="box"><h4>전표 기록 <small>출력 · 전송 · 변경</small></h4><div class="log">${[['#2563eb','전표 작성'],['#16a34a','국세청 전송 완료'],['#7c3aed','거래명세서 메일 전송'],['#f59e0b','품목 단가 수정'],['#2563eb','거래명세서 인쇄']].map(([c, t]) => `<div><span class="dot" style="background:${c}"></span><span style="flex:1">${t}</span>${B(52, 'd')}</div>`).join('')}</div>
+   <h4 style="border-top:1px solid #eef1f5">거래처 정보</h4><div class="log">${['대표자','사업자번호','담당자','입금 계좌','미수 기간'].map((t) => `<div><span style="width:84px;color:#6b7280">${t}</span>${B(120, 'd')}</div>`).join('')}</div></div>
+  </div></div>`;
+}
+</script>
+</body>
+</html>
