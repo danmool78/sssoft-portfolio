@@ -2274,8 +2274,24 @@ window.PROJECTS=[
   ],
   "gallery": [
    {
-    "src": "shots/sameun-ledger-d.png",
-    "cap": "전표작성 화면 구성 (실제 금액 · 거래처가 나오지 않게 다시 그린 그림)"
+    "src": "gallery/sameun-ledger-work.jpg",
+    "cap": "전표작성 — 거래처 정보와 현재 미수, 거래처 찾기, 전표 목록(발행 · 미발행), 고른 전표의 품목 · 판매이익 · 이익률 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-ledger-sales.jpg",
+    "cap": "판매조회 제품별 — 언제 누구에게 얼마에 팔았는지, 날짜가 바뀌는 줄에 빨간 점선 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-ledger-closing.jpg",
+    "cap": "마감 — 거래처별 전잔액 · 매출 · 수금 · 매입 · 지불 · 잔액 · 매출이익과 계산서 미발행 건수 · 금액 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-ledger-corps.jpg",
+    "cap": "거래처관리 — 미수 있음 · 2개월 · 3개월 · 6개월 이상 미수로 걸러 보고 받을 돈 합계 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-ledger-statement.jpg",
+    "cap": "거래명세서 — 공급자 보관용과 공급받는자 보관용을 한 장에 (인쇄 양식 그대로, 직인은 지움) · 가짜 자료로 띄운 화면"
    }
   ],
   "supports": [
@@ -2292,7 +2308,8 @@ window.PROJECTS=[
    "전자세금계산서 API",
    "jsPDF",
    "Firebase Hosting"
-  ]
+  ],
+  "galleryWide": true
  },
  {
   "id": "sameun-admin",
