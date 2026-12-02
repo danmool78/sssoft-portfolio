@@ -2459,8 +2459,24 @@ window.PROJECTS=[
   ],
   "gallery": [
    {
-    "src": "shots/sameun-admin-d.png",
-    "cap": "대시보드 화면 구성 (실제 금액이 나오지 않게 다시 그린 그림)"
+    "src": "gallery/sameun-admin-dashboard.jpg",
+    "cap": "대시보드 — 이번 달 체크리스트 · 지급 · 매입, 지난달 경비, 월 점검(평소보다 많이 나간 항목), 남은 일과 통화 메모 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-admin-checklist.jpg",
+    "cap": "월 체크리스트 — 결제일 · 금액 · 입금 계좌(복사 단추) · 자동이체 · 남은 날짜 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-admin-expense.jpg",
+    "cap": "경비장부 — 엑셀과 같은 항목 × 월 표, 영익률 · 매출 · 영익 · 경비 · 순익 자동 계산 (초록 숫자는 급여명세에서 저절로 들어온 값) · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-admin-payslip.jpg",
+    "cap": "급여명세서 — 4대보험 · 소득세 자동 계산, 연장근로수당 계산 방법, 연차 사용일 표시 · 가짜 자료로 띄운 화면"
+   },
+   {
+    "src": "gallery/sameun-admin-analysis.jpg",
+    "cap": "경영 분석 — 월별 영익 · 경비 · 순익 흐름과 월별 매출 · 가짜 자료로 띄운 화면"
    }
   ],
   "supports": [
@@ -2475,7 +2491,8 @@ window.PROJECTS=[
    "Cloud Firestore",
    "Firebase Hosting",
    "SVG 차트"
-  ]
+  ],
+  "galleryWide": true
  },
  {
   "id": "vocabscan",
