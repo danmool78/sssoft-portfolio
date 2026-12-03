@@ -10,8 +10,8 @@
 - [교회 레크리에이션](https://sssoft-idea.web.app/apps/gyogurec/): 교회 행사 레크리에이션. QR 한 번이면 300명이 휴대폰 하나로 함께. 흔들어서 방주 경주, 설교 골든벨, 감사구름까지 15분 만에 예배당이 하나가 되는 교회 레크리에이션
 - [다정 리딩북](https://sssoft-idea.web.app/apps/readingbook/): AI 오디오북. 원어 판본 기준 고전 문학 36,842권을 6개 언어로. 오디오북과 웹북을 오가고, 원서로 들으며 문단마다 우리말 번역을 함께 보고, 본문 속 장면 삽화로 책 한 권이 그림책이 됩니다 (바로가기: https://dajeongbook.com)
 - [케미몰](https://sssoft-idea.web.app/apps/chemimall/): 독립몰 구축. 나만의 아이디어가 담기고, 검색과 AI 답변에서 먼저 발견되는, 계속 진화하는 나만의 독립몰 (바로가기: https://chemimall.com/)
-- [삼은케미칼 판매·매입 장부](https://sssoft-idea.web.app/apps/sameun-ledger/): 웹 장부 프로그램. PC에 묶여 있던 판매·매입 장부를 웹으로. 전표 한 장에서 거래명세서 인쇄 · 메일, 전자세금계산서 국세청 전송까지
-- [삼은케미칼 통합행정](https://sssoft-idea.web.app/apps/sameun-admin/): 사내 행정 시스템. 엑셀과 종이로 흩어져 있던 회사 행정을 한곳에. 월 체크리스트부터 경비 · 매입장부, 급여명세, 연차, 법정 대장까지
+- [판매·매입 장부](https://sssoft-idea.web.app/apps/ledger/): 웹 장부 프로그램. PC에 묶여 있던 판매·매입 장부를 웹으로. 전표 한 장에서 거래명세서 인쇄 · 메일, 전자세금계산서 국세청 전송까지
+- [통합행정 관리](https://sssoft-idea.web.app/apps/backoffice/): 사내 행정 시스템. 엑셀과 종이로 흩어져 있던 회사 행정을 한곳에. 월 체크리스트부터 경비 · 매입장부, 급여명세, 연차, 법정 대장까지
 - [보캐브스캔](https://sssoft-idea.web.app/apps/vocabscan/): AI 단어장. 찍으면 단어장, 외우면 합격까지. 스캔에서 시험대비까지 한 앱으로 끝내는 AI 스마트 단어장 (바로가기: https://vocascanner-app.web.app)
 - [워드드롭](https://sssoft-idea.web.app/apps/worddrop/): 암기 게임. 떨어지기 전에 떠올려라. 게임처럼 몰입하고, 데이터로 정착시키는 울트라 단어 암기 시스템 (바로가기: https://worddrop-b4729.web.app)
 - [부부 노후자금 시뮬레이터](https://sssoft-idea.web.app/apps/retire/): 노후 재무 설계 · 무료. 부부의 연금 다섯 가지와 주택, 투자자산을 한 번에 계산해 언제 무엇부터 받을지 정해 주는 노후자금 시뮬레이터 (바로가기: https://danmool78.github.io/nps-retirement-planner/)
