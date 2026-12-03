@@ -5,6 +5,8 @@ https://sssoft-idea.web.app/apps/darakbang/
 https://sssoft-idea.web.app/apps/gyogurec/
 https://sssoft-idea.web.app/apps/readingbook/
 https://sssoft-idea.web.app/apps/chemimall/
+https://sssoft-idea.web.app/apps/ledger/
+https://sssoft-idea.web.app/apps/backoffice/
 https://sssoft-idea.web.app/apps/vocabscan/
 https://sssoft-idea.web.app/apps/worddrop/
 https://sssoft-idea.web.app/apps/retire/
@@ -13,5 +15,6 @@ https://sssoft-idea.web.app/apps/qtrace/
 https://sssoft-idea.web.app/apps/kings/
 https://sssoft-idea.web.app/apps/theway/
 https://sssoft-idea.web.app/apps/visionquest/
+https://sssoft-idea.web.app/apps/gaji/
 https://sssoft-idea.web.app/contract.html
 https://sssoft-idea.web.app/maintenance.html
