@@ -1387,7 +1387,7 @@ window.PROJECTS=[
   "tag": "교회 행정 통합 시스템",
   "color": "#3a4bb0",
   "url": "https://sssoft-idea.web.app/oikos/",
-  "demo": "https://church-erp-design.pages.dev/app/login/",
+  "demo": "https://oikos-church.pages.dev/app/login/",
   "shot": "oikos",
   "frame": "browser",
   "tagline": "교적, 출석, 목양, 교인 앱, 재정까지. 교회 행정을 한곳에 모으고, 맡은 일만큼만 보이게 합니다",
