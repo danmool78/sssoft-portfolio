@@ -47,6 +47,13 @@ h3{font-size:20px;line-height:1.4}
 h1{font-size:clamp(35px,5vw,60px)}
 .say p{margin-top:20px;font-size:18px;color:#d5d9f2}
 .cap{position:absolute;right:max(5vw,20px);bottom:16px;font-size:14px;color:#aab0d8}
+/* 소개 영상 — 누르기 전에는 그림만(재생기는 누를 때 불러온다) */
+.film .in{max-width:1000px}
+.play{display:block;position:relative;width:100%;aspect-ratio:16/9;margin-top:28px;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f5f5fb;cursor:pointer;font:inherit;text-decoration:none}
+.play img{width:100%;height:100%;object-fit:cover}
+.play span{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap}
+.play:hover span{background:#24307d}
+iframe.play{cursor:auto;background:#000}
 /* 역할 고르기 */
 .roles{background:var(--soft)}
 .pick{display:flex;gap:8px;overflow-x:auto;margin:28px 0 22px;padding:4px}
@@ -93,7 +100,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
  .say{padding-top:270px;padding-bottom:64px}
  .cap{display:none}
 }
-@media(max-width:520px){.do{grid-template-columns:minmax(0,1fr);gap:26px}.btns .btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:520px){.play img{transform:translateY(-9%)}.play span{min-height:44px;bottom:5%;font-size:16px}.do{grid-template-columns:minmax(0,1fr);gap:26px}.btns .btn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -116,6 +123,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 </header>
 
 <main>
+<section class="band film" id="film"><div class="in">
+  <h2>4분 30초로 보는 오이코스 교적</h2>
+  <a class="play" id="play" href="https://vimeo.com/1257760133" target="_blank" rel="noopener"><img src="/gallery/oikos-video.jpg" alt="오이코스 교적 소개 영상" width="1280" height="720"><span>▶ 영상 보기</span></a>
+</div></section>
+
 <section class="band roles" id="roles"><div class="in">
   <h2>같은 교회라도 맡은 일에 따라 다르게 보입니다</h2>
   <p class="lede">역할을 눌러 보세요. 시연판에서 찍은 화면입니다.</p>
@@ -193,6 +205,13 @@ const show = i => tabs.forEach((b, j) => { b.setAttribute("aria-selected", i ===
 tabs.forEach((b, i) => b.onclick = () => show(i));
 pick.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; show(i); tabs[i].focus(); };
 show(0);
+document.getElementById("play").onclick = e => {
+  e.preventDefault();
+  const f = document.createElement("iframe");
+  f.className = "play"; f.title = "오이코스 교적 소개 영상"; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+  f.src = "https://player.vimeo.com/video/1257760133?dnt=1&title=0&byline=0&portrait=0&autoplay=1";
+  e.currentTarget.replaceWith(f); f.focus();
+};
 }
 </script>
 </body>
