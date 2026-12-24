@@ -65,7 +65,7 @@ videos?[{src,poster?,label,wide?}](영상이 여럿일 때 video 대신, 적은 
 (오이코스(id oikos) = church-erp 저장소(비공개), 교회 행정 통합 시스템. 카드·소개 페이지와 별도로 손으로 쓴 홍보 페이지 public/oikos/index.html이 있고(사용자 2026-12 '작품별로도 올리고 따로 홍보페이지도'),
  카드의 url은 홍보 페이지, demo는 시연판 로그인(oikos-church.pages.dev/app/login/, 재정은 /app/finance/login/) — 바깥에 알리는 시연판 전용 주소. 설계도 주소는 여기에 적지 않는다(사용자). 화면은 시연교회(가상 교인)만 찍고 주소는 지어낸 것으로 바꿔 찍는다. 실제 교회 이름은 쓰지 않는다.
  소개 영상은 Vimeo 1257760133(교적, 4분 30초)·1257760818(재정, 3분 56초) — data.js의 videos와 홍보 페이지 첫 화면 바로 아래(누르면 재생기를 불러온다, 표지 gallery/oikos-video.jpg·oikos-video-fin.jpg).
- 숫자(시연 계정 9+6 · 데이터베이스 시험 1,838)는 church-erp의 demo.ts·finance/login·db/test-result.md에서 센 것 — 바뀌면 data.js와 홍보 페이지를 함께 고친다)
+ 숫자(시연 계정 9+6 · 데이터베이스 시험 1,870)는 church-erp의 demo.ts·finance/login·db/test-result.md에서 센 것 — 바뀌면 data.js와 홍보 페이지를 함께 고친다)
 (판매·매입 장부(id ledger) = sameun-pro 저장소(React+Supabase, 기존 PC 장부를 웹으로), 통합행정 관리(id backoffice) = sameun-admin 저장소(Firebase, 체험 모드는 localStorage). 둘 다 비공개 사내 시스템이라 바로가기 없이 사용문의.
  실제 회사 이름은 쓰지 않는다(사용자 결정): 화면과 글 모두 가상의 회사 '새솔케미칼'로. 실제 금액 · 거래처 · 직원 · 직인이 나오는 화면은 절대 쓰지 않는다:
  실제 앱 화면을 가짜 자료로 띄워 찍는다(장부는 Supabase 요청을 Playwright로 가짜 응답 + 직인 그림은 빈 그림으로, 행정은 체험 모드 localStorage에 가짜 자료, 앱 안의 회사 이름은 복사본에서 바꿔 띄운다).
