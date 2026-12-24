@@ -48,11 +48,14 @@ h1{font-size:clamp(35px,5vw,60px)}
 .say p{margin-top:20px;font-size:18px;color:#d5d9f2}
 .cap{position:absolute;right:max(5vw,20px);bottom:16px;font-size:14px;color:#aab0d8}
 /* 소개 영상 — 누르기 전에는 그림만(재생기는 누를 때 불러온다) */
-.film .in{max-width:1000px}
-.play{display:block;position:relative;width:100%;aspect-ratio:16/9;margin-top:28px;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f5f5fb;cursor:pointer;font:inherit;text-decoration:none}
+.films{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:32px}
+.films p{color:var(--sub)}
+.play{display:block;position:relative;width:100%;aspect-ratio:16/9;margin:0 0 16px;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f5f5fb;cursor:pointer;font:inherit;text-decoration:none}
 .play img{width:100%;height:100%;object-fit:cover}
 .play span{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;white-space:nowrap}
 .play:hover span{background:#24307d}
+.play.g span{background:var(--green)}
+.play.g:hover span{background:#175236}
 iframe.play{cursor:auto;background:#000}
 /* 역할 고르기 */
 .roles{background:var(--soft)}
@@ -94,7 +97,7 @@ iframe.play{cursor:auto;background:#000}
 footer{background:var(--night);color:#b9bede;font-size:14px;padding:32px max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 @media(max-width:820px){
- .view,.fin .in,.care .in,.doors{grid-template-columns:minmax(0,1fr)}
+ .view,.fin .in,.care .in,.doors,.films{grid-template-columns:minmax(0,1fr)}
  .do{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .sky{width:100%;right:0;height:320px;object-position:58% 45%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
  .say{padding-top:270px;padding-bottom:64px}
@@ -124,8 +127,11 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 
 <main>
 <section class="band film" id="film"><div class="in">
-  <h2>4분 30초로 보는 오이코스 교적</h2>
-  <a class="play" id="play" href="https://vimeo.com/1257760133" target="_blank" rel="noopener"><img src="/gallery/oikos-video.jpg" alt="오이코스 교적 소개 영상" width="1280" height="720"><span>▶ 영상 보기</span></a>
+  <h2>영상으로 먼저 보세요</h2>
+  <div class="films">
+    <div><a class="play" data-v="1257760133" title="오이코스 교적 소개 영상" href="https://vimeo.com/1257760133" target="_blank" rel="noopener"><img src="/gallery/oikos-video.jpg" alt="" width="1280" height="720"><span>▶ 교적 영상 보기</span></a><h3>오이코스 교적</h3><p>교적과 교인 앱, 출석을 잇는 방법. 4분 30초</p></div>
+    <div><a class="play g" data-v="1257760818" title="오이코스 재정 소개 영상" href="https://vimeo.com/1257760818" target="_blank" rel="noopener"><img src="/gallery/oikos-video-fin.jpg" alt="" width="1280" height="720"><span>▶ 재정 영상 보기</span></a><h3>오이코스 재정</h3><p>헌금 계수부터 연말 결산과 감사까지. 3분 56초</p></div>
+  </div>
 </div></section>
 
 <section class="band roles" id="roles"><div class="in">
@@ -205,13 +211,13 @@ const show = i => tabs.forEach((b, j) => { b.setAttribute("aria-selected", i ===
 tabs.forEach((b, i) => b.onclick = () => show(i));
 pick.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; show(i); tabs[i].focus(); };
 show(0);
-document.getElementById("play").onclick = e => {
+document.querySelectorAll("a.play").forEach(a => a.onclick = e => {
   e.preventDefault();
   const f = document.createElement("iframe");
-  f.className = "play"; f.title = "오이코스 교적 소개 영상"; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
-  f.src = "https://player.vimeo.com/video/1257760133?dnt=1&title=0&byline=0&portrait=0&autoplay=1";
-  e.currentTarget.replaceWith(f); f.focus();
-};
+  f.className = "play"; f.title = a.title; f.allow = "autoplay; fullscreen; picture-in-picture"; f.allowFullscreen = true;
+  f.src = `https://player.vimeo.com/video/${a.dataset.v}?dnt=1&title=0&byline=0&portrait=0&autoplay=1`;
+  a.replaceWith(f); f.focus();
+});
 }
 </script>
 </body>

@@ -1554,8 +1554,16 @@ window.PROJECTS=[
     "desc": "피드, 일정, 내 정보, 출석 QR, 예약과 훈련 신청을 씁니다."
    }
   ],
-  "video": "https://player.vimeo.com/video/1257760133?dnt=1&title=0&byline=0&portrait=0",
-  "videoLabel": "오이코스 교적 소개 영상",
+  "videos": [
+   {
+    "src": "https://player.vimeo.com/video/1257760133?dnt=1&title=0&byline=0&portrait=0",
+    "label": "오이코스 교적 소개 영상"
+   },
+   {
+    "src": "https://player.vimeo.com/video/1257760818?dnt=1&title=0&byline=0&portrait=0",
+    "label": "오이코스 재정 소개 영상"
+   }
+  ],
   "gallery": [
    {
     "src": "gallery/oikos-sky.jpg",
