@@ -57,6 +57,11 @@ h1{font-size:clamp(35px,5vw,60px)}
 .play.g span{background:var(--green)}
 .play.g:hover span{background:#175236}
 iframe.play{cursor:auto;background:#000}
+/* 교역자 — 내 화면을 크게 */
+.pastor{background:var(--night);color:#fff}
+.pastor .lede,.pastor .do p{color:#c9cdea}
+.pastor .do{margin:36px 0 44px}
+.pastor .shot{width:100%;box-shadow:0 0 0 1px #2b3060,0 24px 80px rgba(80,100,255,.28)}
 /* 역할 고르기 */
 .roles{background:var(--soft)}
 .pick{display:flex;gap:8px;overflow-x:auto;margin:28px 0 22px;padding:4px}
@@ -134,9 +139,20 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
   </div>
 </div></section>
 
+<section class="band pastor" id="pastor"><div class="in">
+  <h2>교역자의 하루가 한 화면에서 시작됩니다</h2>
+  <p class="lede">누구를 찾아가고 누구에게 연락할지, 찾아다니지 않아도 먼저 보입니다.</p>
+  <div class="do">
+    <div><h3>놓치지 않게</h3><p>오늘 심방, 마무리하지 못한 심방, 순장이 보낸 도움 요청과 기도제목이 로그인하자마자 나옵니다.</p></div>
+    <div><h3>바로 이어지게</h3><p>맡은 순장이나 부서를 누르면 받는 분이 골라진 채 앱 알림 쓰기가 열립니다.</p></div>
+    <div><h3>내 방식대로</h3><p>볼 칸과 순서, 바로가기를 직접 고릅니다. 나만 보는 일정도 적고, PC와 휴대폰에서 똑같이 봅니다.</p></div>
+  </div>
+  <img class="shot" src="/gallery/oikos-desk.jpg" alt="교역자의 내 화면. 오늘 할 일, 내 달력, 도움 요청과 심방, 알림 묶음이 나란히 보인다" width="1600" height="1000" loading="lazy">
+</div></section>
+
 <section class="band roles" id="roles"><div class="in">
-  <h2>같은 교회라도 맡은 일에 따라 다르게 보입니다</h2>
-  <p class="lede">역할을 눌러 보세요. 시연판에서 찍은 화면입니다.</p>
+  <h2>로그인하면, 내가 챙길 일부터</h2>
+  <p class="lede">담임목사부터 교인까지, 저마다 필요한 것이 먼저 나옵니다. 역할을 눌러 보세요.</p>
   <div class="pick" role="tablist" aria-label="역할"></div>
   <div id="views"></div>
 </div></section>
@@ -181,7 +197,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
   <h2>시연교회에 들어가 보세요</h2>
   <p class="lede">역할 하나를 누르면 아이디와 비밀번호 없이 바로 들어갑니다. 교인은 모두 가상 인물이고 누구나 함께 쓰는 곳이니, 실제 이름이나 연락처는 적지 마세요.</p>
   <div class="doors">
-    <a href="https://oikos-church.pages.dev/app/login/" target="_blank" rel="noopener"><img src="/gallery/oikos-mark.svg" alt="" width="56" height="56"><b>교적과 교인 앱</b><span>담임목사, 부장, 담임, 순장, 교인 등 9개 계정</span></a>
+    <a href="https://oikos-church.pages.dev/app/login/" target="_blank" rel="noopener"><img src="/gallery/oikos-mark.svg" alt="" width="56" height="56"><b>교적과 교인 앱</b><span>담임목사, 교역자, 부장, 담임, 순장, 교인 등 9개 계정</span></a>
     <a href="https://oikos-church.pages.dev/app/finance/login/" target="_blank" rel="noopener"><img src="/gallery/oikos-mark-fin.svg" alt="" width="56" height="56"><b>재정</b><span>재정부장, 회계, 계수 위원, 감사위원 등 6개 계정</span></a>
   </div>
 </div></section>
@@ -198,7 +214,6 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 {
 const R = [
   { n: "담임목사", h: "전도의 열매가 이어지는 모습까지", l: ["한 분이 인도한 분, 그분이 또 인도한 분을 세 대까지", "교회 전체를 별자리처럼 보는 우주맵", "모든 다락방 일지, 기도제목, 심방"], no: "헌금은 재정 명단에 없으면 담임목사에게도 보이지 않습니다.", s: "oikos-fruit.jpg" },
-  { n: "교역자", h: "로그인하면 오늘 할 일부터 보입니다", l: ["오늘 심방과 도움 요청, 기도제목, 교회 일정이 한 화면에", "볼 칸과 순서, 바로가기를 직접 골라 PC와 휴대폰에서 같게", "맡은 순장이나 부서를 눌러 바로 앱 알림 쓰기"], no: "나만 보는 일정은 다른 분에게 보이지 않습니다. 직원에게도 같은 내 화면이 있습니다.", s: "oikos-desk.jpg" },
   { n: "반 담임", h: "누가 나왔고 누가 빠졌는지 바로", l: ["이름을 누르면 끝나는 휴대폰 출석부", "이름 옆 점으로 보는 최근 여덟 번 출석", "잇달아 빠진 아이는 눌러서 연락"], no: "다른 반 학생은 보이지 않습니다.", s: "oikos-attend.jpg?v=2", m: 1 },
   { n: "순장", h: "기도제목이 응답될 때까지 함께", l: ["순원마다 적는 기도제목과 응답", "모임 출석 흐름과 다락방 일지", "교역자에게 보내는 도움 요청"], no: "맡은 다락방 밖의 교적은 열리지 않습니다.", s: "oikos-cell.jpg", m: 1 },
   { n: "재정부장", h: "봐야 할 돈에 형광펜을 칠해 드립니다", l: ["예산을 넘은 항목을 맨 위에", "넘어온 돈, 들어온 돈, 쓴 돈, 남은 돈을 한 장에", "통장과 장부를 견주어 확정하는 연말 결산"], no: "재정은 교적과 다른 문으로 들어갑니다.", s: "oikos-year.jpg" },
