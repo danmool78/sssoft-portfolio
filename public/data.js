@@ -1388,7 +1388,7 @@ window.PROJECTS=[
   "color": "#3a4bb0",
   "url": "https://sssoft-idea.web.app/oikos/",
   "demo": "https://oikos-church.pages.dev/app/login/",
-  "shot": "oikos",
+  "shot": "oikos-app",
   "frame": "browser",
   "tagline": "교적, 출석, 목양, 교인 앱, 재정까지. 교회 행정을 한곳에 모으고, 맡은 일만큼만 보이게 합니다",
   "overview": "오이코스는 교적부터 재정까지 교회 행정을 하나로 잇는 통합 시스템입니다. 교인을 한 번 등록하면 출석부, 다락방 일지, 심방, 훈련 과정, 교인 앱까지 같은 교적으로 이어집니다. 담임목사, 교역자, 부장, 담임, 순장, 재정부가 같은 교회를 보지만 화면은 맡은 일에 따라 다릅니다. 헌금은 재정 명단에 있는 분만 볼 수 있고, 일지와 심방 같은 깊은 기록은 맡은 분에게만 열립니다. 지금은 시연판을 열어 두었습니다. 가상 교인 4,000명의 시연교회를 역할마다 다른 계정으로 바로 써 볼 수 있습니다.",
@@ -1574,19 +1574,19 @@ window.PROJECTS=[
     "cap": "우주맵 — 교회 전체의 이어짐"
    },
    {
-    "src": "gallery/oikos-desk.jpg",
+    "src": "gallery/oikos-desk-long.jpg",
     "cap": "내 화면 — 교역자의 하루"
    },
    {
-    "src": "gallery/oikos-card.jpg",
+    "src": "gallery/oikos-person.jpg",
     "cap": "교적 — 찾기와 교인 카드"
    },
    {
-    "src": "gallery/oikos-month.jpg",
+    "src": "gallery/oikos-fin.jpg",
     "cap": "재정 — 월 보고와 지금 볼 것"
    },
    {
-    "src": "gallery/oikos-budget.jpg",
+    "src": "gallery/oikos-fin-graph.jpg",
     "cap": "재정 — 내년 예산"
    }
   ],
