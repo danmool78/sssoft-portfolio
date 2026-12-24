@@ -3,6 +3,7 @@ https://sssoft-idea.web.app/apps/campmaster/
 https://sssoft-idea.web.app/apps/starfarer/
 https://sssoft-idea.web.app/apps/darakbang/
 https://sssoft-idea.web.app/apps/gyogurec/
+https://sssoft-idea.web.app/apps/oikos/
 https://sssoft-idea.web.app/apps/readingbook/
 https://sssoft-idea.web.app/apps/chemimall/
 https://sssoft-idea.web.app/apps/ledger/
@@ -16,5 +17,6 @@ https://sssoft-idea.web.app/apps/kings/
 https://sssoft-idea.web.app/apps/theway/
 https://sssoft-idea.web.app/apps/visionquest/
 https://sssoft-idea.web.app/apps/gaji/
+https://sssoft-idea.web.app/oikos/
 https://sssoft-idea.web.app/contract.html
 https://sssoft-idea.web.app/maintenance.html

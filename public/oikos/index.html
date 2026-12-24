@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오이코스 — 교적부터 재정까지, 교회 행정 통합 시스템 | SSSOFT</title>
+<meta name="description" content="교적, 출석, 목양, 교인 앱, 재정을 한곳에 모은 교회 행정 통합 시스템 오이코스. 가상 교인 4,000명의 시연교회를 역할마다 바로 써 볼 수 있습니다.">
+<link rel="canonical" href="https://sssoft-idea.web.app/oikos/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SSSOFT">
+<meta property="og:title" content="오이코스 — 교적부터 재정까지 한곳에서">
+<meta property="og:description" content="교회 행정을 한곳에 모으고, 맡은 일만큼만 보이게 합니다. 시연판을 바로 써 보세요.">
+<meta property="og:url" content="https://sssoft-idea.web.app/oikos/">
+<meta property="og:image" content="https://sssoft-idea.web.app/gallery/oikos-sky.jpg">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/gallery/oikos-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<style>
+/* 오이코스 홍보 페이지 — 손으로 쓴다(apps/oikos/는 data.js가 만드는 소개 페이지).
+   색은 제품 그대로: 교적 남색, 재정 초록, 우주맵의 밤하늘. 밝은 화면·어두운 화면 모두 이 한 벌 */
+@font-face{font-family:GmarketSans;font-weight:700;font-display:swap;src:url(https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff) format("woff")}
+:root{color-scheme:light;--night:#050716;--blue:#2f3e9e;--soft:#e2e4f1;--green:#1f6b45;--ink:#14162a;--sub:#4d5168;--line:#cfd2e4}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:#fff;color:var(--ink);font:17px/1.65 Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2{font-family:GmarketSans,Pretendard,sans-serif;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.4}
+.band{padding:clamp(56px,8vw,104px) max(5vw,20px)}
+.in{max-width:1180px;margin:auto}
+.lede{color:var(--sub);max-width:42em;margin-top:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:0 24px;border-radius:10px;font-weight:700;text-decoration:none;background:#fff;color:var(--blue)}
+.btn.line{background:transparent;color:inherit;border:1px solid currentColor}
+:focus-visible{outline:3px solid #8fa0ff;outline-offset:3px}
+/* 첫 화면 — 우주맵이 오른쪽을 채운다 */
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px max(5vw,20px);position:relative;z-index:1}
+.top a{text-decoration:none;font-weight:700;display:flex;align-items:center;gap:10px;min-height:44px}
+.top .by{font-weight:500;font-size:15px;color:#c3c8ea}
+.sky{position:absolute;right:-6%;top:0;height:100%;width:72%;object-fit:cover;object-position:62% 40%;-webkit-mask:linear-gradient(90deg,transparent,#000 32%);mask:linear-gradient(90deg,transparent,#000 32%)}
+.say{position:relative;padding:clamp(56px,11vw,150px) max(5vw,20px) clamp(72px,11vw,150px)}
+.say .in>*{max-width:560px}
+h1{font-size:clamp(35px,5vw,60px)}
+.say p{margin-top:20px;font-size:18px;color:#d5d9f2}
+.cap{position:absolute;right:max(5vw,20px);bottom:16px;font-size:14px;color:#aab0d8}
+/* 역할 고르기 */
+.roles{background:var(--soft)}
+.pick{display:flex;gap:8px;overflow-x:auto;margin:28px 0 22px;padding:4px}
+.pick button{flex:none;font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.pick button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.view{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);gap:clamp(24px,4vw,56px);align-items:center}
+.view[hidden]{display:none}
+.view ul{padding-left:1.1em;margin-top:14px;display:grid;gap:8px}
+.view .no{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub)}
+.shot{border-radius:14px;box-shadow:0 18px 50px rgba(30,36,90,.2)}
+.ph{height:560px;overflow:hidden;border-radius:26px;width:min(330px,100%);margin:auto;box-shadow:0 18px 50px rgba(30,36,90,.2)}
+/* 기능 */
+.do{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,52px);margin-top:44px}
+.do p{color:var(--sub);margin-top:8px}
+.fin{background:var(--green);color:#fff}
+.fin .in,.care .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fin .lede{color:#d9eee2}
+.flow{list-style:none;padding:0;margin-top:26px;display:grid;gap:12px}
+.flow b{display:block}
+.flow span{color:#d9eee2}
+.care .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.care dl{display:grid;gap:22px}
+.care dt{font-weight:700;font-size:19px}
+.care dd{margin:4px 0 0;color:var(--sub)}
+/* 시연판 */
+.try{background:var(--blue);color:#fff}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.doors a{display:grid;grid-template-columns:56px 1fr;gap:4px 18px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:24px;text-decoration:none}
+.doors img{width:56px;grid-row:span 2}
+.doors b{font-size:21px}
+.doors span{color:var(--sub);font-size:16px}
+.doors a:hover b{text-decoration:underline}
+.try .lede{color:#d8ddff}
+.ask{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px}
+.ask .btn{background:var(--ink);color:#fff}
+.ask .btn.line{background:transparent;color:var(--ink)}
+.ask .btns{margin:0}
+footer{background:var(--night);color:#b9bede;font-size:14px;padding:32px max(5vw,20px)}
+footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
+@media(max-width:820px){
+ .view,.fin .in,.care .in,.doors{grid-template-columns:minmax(0,1fr)}
+ .do{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ .sky{width:100%;right:0;height:320px;object-position:58% 45%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
+ .say{padding-top:270px;padding-bottom:64px}
+ .cap{display:none}
+}
+@media(max-width:520px){.do{grid-template-columns:minmax(0,1fr);gap:26px}.btns .btn{flex:1 1 100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <img class="sky" src="/gallery/oikos-space.jpg" alt="교인 한 분 한 분이 별이 되어 이어진 오이코스 우주맵" width="1728" height="1152">
+  <div class="top">
+    <a href="#top"><img src="/gallery/oikos-mark.svg" alt="" width="36" height="36">오이코스</a>
+    <a class="by" href="/">SSSOFT</a>
+  </div>
+  <div class="say" id="top"><div class="in">
+    <h1>교적부터 재정까지, 교회 행정을 한곳에서</h1>
+    <p>교인을 한 번 등록하면 출석, 돌봄, 훈련, 교인 앱까지 이어집니다. 화면은 맡은 일만큼만 열립니다.</p>
+    <div class="btns">
+      <a class="btn" href="#try">시연판 써 보기</a>
+      <a class="btn line" href="https://open.kakao.com/o/ssPDUnSi" target="_blank" rel="noopener">사용 문의</a>
+    </div>
+  </div></div>
+  <p class="cap">시연교회의 우주맵. 별 하나가 가상 교인 한 분입니다.</p>
+</header>
+
+<main>
+<section class="band roles" id="roles"><div class="in">
+  <h2>같은 교회라도 맡은 일에 따라 다르게 보입니다</h2>
+  <p class="lede">역할을 눌러 보세요. 시연판에서 찍은 화면입니다.</p>
+  <div class="pick" role="tablist" aria-label="역할"></div>
+  <div id="views"></div>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>한 번 적은 기록이 다음 일로 이어집니다</h2>
+  <div class="do">
+    <div><h3>교적</h3><p>이름, 초성, 휴대폰 끝 4자리, 직장으로 찾습니다. 가족과 소속, 출석과 양육 이력이 카드 한 장에 모입니다.</p></div>
+    <div><h3>출석</h3><p>담임은 휴대폰 출석부로, 교인은 내 QR로. QR은 30초마다 바뀌어 캡처해 보내도 쓸 수 없습니다.</p></div>
+    <div><h3>돌봄</h3><p>세 번 잇달아 빠진 분이 바로 보이고, 순장의 도움 요청은 심방 일정으로 이어집니다.</p></div>
+    <div><h3>편성</h3><p>사람을 끌어 다락방과 반을 새로 짜고, 정한 날에 한꺼번에 바꿉니다. 지도에 구역을 그릴 수도 있습니다.</p></div>
+    <div><h3>훈련</h3><p>모집, 신청, 회차 출석, 수료까지. 수료하면 그분의 양육 이력에 남습니다.</p></div>
+    <div><h3>교인 앱</h3><p>교회와 부서 소식, 일정, 장소와 차량 예약을 휴대폰에서. 홈 화면에 설치해 앱처럼 씁니다.</p></div>
+  </div>
+</div></section>
+
+<section class="band fin"><div class="in">
+  <div>
+    <h2>재정은 문을 따로 두었습니다</h2>
+    <p class="lede">교적을 보는 분이라도 재정 명단에 없으면 헌금을 볼 수 없습니다.</p>
+    <ul class="flow">
+      <li><b>헌금</b><span>계수, 은행 입금 엑셀, 기부금영수증</span></li>
+      <li><b>지출</b><span>집행 계획표의 승인, 지급, 정산과 예산</span></li>
+      <li><b>보고</b><span>월 보고와 마감, 연말 결산, 감사 점검</span></li>
+      <li><b>교회마다 다른 살림</b><span>회계연도, 일반·특별 회계, 카페 같은 그 밖의 수입까지 설정에서</span></li>
+    </ul>
+  </div>
+  <img class="shot" src="/gallery/oikos-month.jpg" alt="11월 재정 보고 화면. 남은 돈과 예산을 넘은 과목이 맨 위에 보인다" width="1600" height="1000" loading="lazy">
+</div></section>
+
+<section class="band care"><div class="in">
+  <h2>교인의 정보를 지키는 일부터 만들었습니다</h2>
+  <dl>
+    <div><dt>교회마다 따로</dt><dd>교회끼리는 데이터베이스에서부터 나뉘어 서로 아무것도 보이지 않습니다.</dd></div>
+    <div><dt>깊은 기록은 맡은 분에게만</dt><dd>일지, 기도제목, 심방 기록은 그 일을 맡은 분과 담임목사에게만 열립니다.</dd></div>
+    <div><dt>열어 본 기록이 남습니다</dt><dd>누가 어떤 교인의 정보를 열었는지, 누가 무엇을 고쳤는지 남습니다.</dd></div>
+    <div><dt>1,781가지 자동 시험</dt><dd>권한과 돈 계산이 어긋나지 않는지 고칠 때마다 시험을 돌립니다.</dd></div>
+  </dl>
+</div></section>
+
+<section class="band try" id="try"><div class="in">
+  <h2>시연교회에 들어가 보세요</h2>
+  <p class="lede">역할 하나를 누르면 아이디와 비밀번호 없이 바로 들어갑니다. 교인은 모두 가상 인물이고 누구나 함께 쓰는 곳이니, 실제 이름이나 연락처는 적지 마세요.</p>
+  <div class="doors">
+    <a href="https://church-erp-design.pages.dev/app/login/" target="_blank" rel="noopener"><img src="/gallery/oikos-mark.svg" alt="" width="56" height="56"><b>교적과 교인 앱</b><span>담임목사, 부장, 담임, 순장, 교인 등 9개 계정</span></a>
+    <a href="https://church-erp-design.pages.dev/app/finance/login/" target="_blank" rel="noopener"><img src="/gallery/oikos-mark-fin.svg" alt="" width="56" height="56"><b>재정</b><span>재정부장, 회계, 계수 위원, 감사위원 등 6개 계정</span></a>
+  </div>
+</div></section>
+
+<section class="band"><div class="in ask">
+  <div><h2>우리 교회에 맞을지 궁금하다면</h2><p class="lede">교회 규모와 지금 쓰는 방식을 알려 주시면 함께 살펴보겠습니다.</p></div>
+  <div class="btns"><a class="btn" href="https://open.kakao.com/o/ssPDUnSi" target="_blank" rel="noopener">카카오톡 문의</a><a class="btn line" href="mailto:sssoft1004@gmail.com?subject=%EC%98%A4%EC%9D%B4%EC%BD%94%EC%8A%A4%20%EB%AC%B8%EC%9D%98">메일 문의</a></div>
+</div></section>
+</main>
+
+<footer><div class="in"><span>상호 에스에스소프트(SSSOFT)</span><span>대표 김성수</span><span>사업자등록번호 772-01-03846</span><span>전화 <a href="tel:042-670-7577">042-670-7577</a></span><span>이메일 <a href="mailto:sssoft1004@gmail.com">sssoft1004@gmail.com</a></span><span><a href="/apps/oikos/">기능 자세히 보기</a></span></div></footer>
+
+<script>
+{
+const R = [
+  { n: "담임목사", h: "교회 전체를 한눈에", l: ["전체 교인의 교적과 가족", "모든 다락방 일지, 기도제목, 심방", "관계도와 교회 전체 우주맵"], no: "헌금은 재정 명단에 없으면 담임목사에게도 보이지 않습니다.", s: "oikos-card.jpg" },
+  { n: "반 담임", h: "맡은 반의 출석과 아이들", l: ["휴대폰에서 누르는 출석부", "이름 옆에 보이는 최근 출석", "맡은 아이의 가족과 연락처"], no: "다른 반 학생은 보이지 않습니다.", s: "oikos-attend.jpg", m: 1 },
+  { n: "순장", h: "휴대폰 하나로 다락방 돌봄", l: ["모임 뒤에 적는 다락방 일지", "교역자에게 보내는 도움 요청", "예배 입구에서 쓰는 내 출석 QR"], no: "맡은 다락방 밖의 교적은 열리지 않습니다.", s: "oikos-me.jpg", m: 1 },
+  { n: "재정부장", h: "예산과 장부를 한자리에서", l: ["올해 쓴 돈을 바탕으로 짜는 내년 예산", "지출 승인, 지급, 정산", "월 마감과 연말 결산"], no: "재정은 교적과 다른 문으로 들어갑니다.", s: "oikos-budget.jpg" },
+  { n: "교인", h: "교회 소식과 내 정보", l: ["교회와 부서의 피드", "일정, 장소 예약, 훈련 신청", "내 연락처와 사진 직접 고치기"], no: "관리 화면은 보이지 않습니다.", s: "../shots/oikos-m.png", m: 1 },
+];
+const pick = document.querySelector(".pick"), views = document.getElementById("views");
+pick.innerHTML = R.map((r, i) => `<button type="button" role="tab" id="t${i}" aria-controls="v${i}">${r.n}</button>`).join("");
+views.innerHTML = R.map((r, i) => `<div class="view" role="tabpanel" id="v${i}" aria-labelledby="t${i}"><div><h3>${r.h}</h3><ul>${r.l.map(x => `<li>${x}</li>`).join("")}</ul><p class="no">${r.no}</p></div><div class="${r.m ? "ph" : ""}"><img class="${r.m ? "" : "shot"}" src="/gallery/${r.s}" alt="${r.n}의 화면" width="${r.m ? 780 : 1600}" height="${r.m ? 1688 : 1000}"${i ? ' loading="lazy"' : ""}></div></div>`).join("");
+const tabs = [...pick.children];
+const show = i => tabs.forEach((b, j) => { b.setAttribute("aria-selected", i === j); b.tabIndex = i === j ? 0 : -1; views.children[j].hidden = i !== j; });
+tabs.forEach((b, i) => b.onclick = () => show(i));
+pick.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; show(i); tabs[i].focus(); };
+show(0);
+}
+</script>
+</body>
+</html>

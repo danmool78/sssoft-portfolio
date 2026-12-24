@@ -62,6 +62,8 @@ const pages = [
       ...(p.gallery || []).map(g => g.src),
     ].filter(s => s && !/^https?:/.test(s) && exists(s)),
   })),
+  // 오이코스 홍보 페이지(손으로 쓴 public/oikos/)
+  { loc: SITE + "oikos/", lastmod: lastmod(["public/oikos"]), images: ["gallery/oikos-space.jpg", "gallery/oikos-card.jpg", "gallery/oikos-month.jpg"] },
   { loc: SITE + "contract.html", lastmod: lastmod(["public/contract.html"]) },
   { loc: SITE + "maintenance.html", lastmod: lastmod(["public/maintenance.html"]) },
 ];

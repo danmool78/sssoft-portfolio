@@ -18,6 +18,7 @@ public/            ← 배포되는 사이트. 이 폴더가 원본이다 (루�
   shots/           카드·상세 화면 대표 이미지 ({id}-m.png 폰, {id}-d.png 데스크톱)
   gallery/         상세 화면 미리보기 이미지
   sssoft-reel-720.mp4, sssoft-reel-poster.jpg  사이트용 릴스
+  oikos/           오이코스 홍보 페이지 (손으로 쓴다)
   apps/{id}/       앱마다 검색에 걸리는 소개 페이지. scripts/apps.cjs가 data.js로 만든다 (직접 고치지 않는다)
   sitemap.xml      scripts/sitemap.cjs가 만든다 (직접 고치지 않는다). 같은 목록의 기본형 sitemap-pages.xml(확장 없음)과
                    텍스트형 sitemap.txt도 함께 만든다 (서치 콘솔이 sitemap.xml을 계속 "가져올 수 없음"으로 두어서)
@@ -57,10 +58,13 @@ videos?[{src,poster?,label,wide?}](영상이 여럿일 때 video 대신, 적은 
 (scene: 실제 사용 장면 사진. 카드 배경(card가 있으면 그 이미지)과 상세 화면 영상 바로 아래에 나온다.
 상세 화면은 영상 → 사용 장면 → 숫자 → 대표 기능 → 미리보기 순서. 영상을 보면 앱이 다 이해되므로 맨 위에 둔다)
 
-순서: 캠프마스터, STARFARER, 다락방 기도앱, 교회 레크리에이션, 다정 리딩북, 케미몰(독립몰), 판매·매입 장부, 통합행정 관리, 보캐브스캔, 워드드롭,
+순서: 캠프마스터, STARFARER, 다락방 기도앱, 교회 레크리에이션, 오이코스, 다정 리딩북, 케미몰(독립몰), 판매·매입 장부, 통합행정 관리, 보캐브스캔, 워드드롭,
 노후자금 시뮬레이터, 중심잡기, 큐티레이스, 열왕기 — 두 왕국의 연대기, 그 길(시리즈 하나로), 비전 퀘스트, 가지.
 (그 길은 여정마다 카드를 따로 만들지 않고 한 카드로 소개한다. 여정 목록·공개 여부는 theway의 `next.items`: `url`이 있으면 공개(여정 걷기 단추), 없으면 준비 중(후원 모집).
 새 여정이 나오면 그 항목에 url을 넣고 숫자·미리보기를 더한다. 여정 주소는 /jesus/ · /moses/ 처럼 여정마다 따로)
+(오이코스(id oikos) = church-erp 저장소(비공개), 교회 행정 통합 시스템. 카드·소개 페이지와 별도로 손으로 쓴 홍보 페이지 public/oikos/index.html이 있고(사용자 2026-12 '작품별로도 올리고 따로 홍보페이지도'),
+ 카드의 url은 홍보 페이지, demo는 시연판 로그인(church-erp-design.pages.dev/app/login/, 재정은 /app/finance/login/). 화면은 시연교회(가상 교인)만 찍고 주소는 지어낸 것으로 바꿔 찍는다. 실제 교회 이름은 쓰지 않는다.
+ 숫자(시연 계정 9+6 · 데이터베이스 시험 1,781)는 church-erp의 demo.ts·finance/login·db/test-result.md에서 센 것 — 바뀌면 data.js와 홍보 페이지를 함께 고친다)
 (판매·매입 장부(id ledger) = sameun-pro 저장소(React+Supabase, 기존 PC 장부를 웹으로), 통합행정 관리(id backoffice) = sameun-admin 저장소(Firebase, 체험 모드는 localStorage). 둘 다 비공개 사내 시스템이라 바로가기 없이 사용문의.
  실제 회사 이름은 쓰지 않는다(사용자 결정): 화면과 글 모두 가상의 회사 '새솔케미칼'로. 실제 금액 · 거래처 · 직원 · 직인이 나오는 화면은 절대 쓰지 않는다:
  실제 앱 화면을 가짜 자료로 띄워 찍는다(장부는 Supabase 요청을 Playwright로 가짜 응답 + 직인 그림은 빈 그림으로, 행정은 체험 모드 localStorage에 가짜 자료, 앱 안의 회사 이름은 복사본에서 바꿔 띄운다).
