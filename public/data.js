@@ -366,6 +366,10 @@ window.PROJECTS=[
   "rolesTitle": "운영 도구 앱 13개 — 담당자에게 링크만 보내면 끝",
   "gallery": [
    {
+    "src": "gallery/campmaster-bus.jpg",
+    "cap": "버스 탑승 · 명찰 QR을 찍으면 통과 또는 다른 호차 안내"
+   },
+   {
     "src": "gallery/campmaster-dashboard.jpg",
     "cap": "대시보드 · 현재 인원과 끼니별 예상 식수"
    },
