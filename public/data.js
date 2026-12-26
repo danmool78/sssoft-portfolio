@@ -366,6 +366,34 @@ window.PROJECTS=[
   "rolesTitle": "운영 도구 앱 13개 — 담당자에게 링크만 보내면 끝",
   "gallery": [
    {
+    "src": "gallery/campmaster-dashboard.jpg",
+    "cap": "대시보드 · 현재 인원과 끼니별 예상 식수"
+   },
+   {
+    "src": "gallery/campmaster-group.jpg",
+    "cap": "조 편성 · 자동 배정 뒤 끌어서 옮기기"
+   },
+   {
+    "src": "gallery/campmaster-room.jpg",
+    "cap": "방 편성 · 날짜별 방 배정과 정원"
+   },
+   {
+    "src": "gallery/campmaster-table.jpg",
+    "cap": "엑셀/표 편집 · 표에서 바로 고치기"
+   },
+   {
+    "src": "gallery/campmaster-carpool.jpg",
+    "cap": "카풀 배정 · 시간대별 확정과 빈자리"
+   },
+   {
+    "src": "gallery/campmaster-board.jpg",
+    "cap": "강당용 실시간 점수판"
+   },
+   {
+    "src": "gallery/campmaster-expense.jpg",
+    "cap": "지출 내역 · 제출 승인과 분류별 정리"
+   },
+   {
     "src": "gallery/campmaster-badge-1.png",
     "cap": "실제 출력 명찰 · 접는 선 아래 뒷면 시간표"
    },
@@ -374,7 +402,7 @@ window.PROJECTS=[
     "cap": "실제 출력 명찰 · 앞면"
    }
   ],
-  "galleryTall": true,
+  "galleryWide": true,
   "demo": "https://srn-camp-master.web.app/o/sample/admin",
   "supports": [
    "교회 수련회",
