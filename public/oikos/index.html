@@ -78,6 +78,8 @@ iframe.play{cursor:auto;background:#000}
 .pastor .lede,.pastor .do p{color:#c9cdea}
 .pastor .do{margin:36px 0 44px}
 .pastor .shot{width:100%;box-shadow:0 0 0 1px #2b3060,0 24px 80px rgba(80,100,255,.28)}
+/* 부서 한눈에 */
+.dept .shot{width:100%;margin-top:36px}
 /* 역할 고르기 */
 .roles{background:var(--soft)}
 .pick{display:flex;gap:8px;overflow-x:auto;margin:28px 0 22px;padding:4px}
@@ -181,6 +183,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
   <picture><source media="(max-width:560px)" srcset="/gallery/oikos-desk-m.jpg" width="780" height="2332"><img class="shot" src="/gallery/oikos-desk-long.jpg" alt="교역자의 내 화면. 오늘 할 일, 내 달력, 도움 요청과 심방, 기도제목, 알림 묶음이 나란히 보인다" width="1800" height="2352" loading="lazy"></picture>
 </div></section>
 
+<section class="band dept" id="dept"><div class="in">
+  <h2>부서 한눈에, 우리 부서가 한 장에 보입니다</h2>
+  <p class="lede">담임이 휴대폰으로 누른 출석이 그대로 모입니다. 부장이 따로 모으고 셀 일이 없습니다.</p>
+  <picture><source media="(max-width:560px)" srcset="/gallery/oikos-dept-m.jpg" width="780" height="1700"><img class="shot" src="/gallery/oikos-dept-long.jpg" alt="중등부의 부서 한눈에 화면. 올해와 작년 출석 그래프, 부서 사람 수, 반마다 인원과 출석률, 학년과 남녀별 인원이 한 장에 보인다" width="1860" height="1560" loading="lazy"></picture>
+  <div class="do">
+    <div><h3>돌볼 분부터</h3><p>3주 이상 빠진 분, 다시 나온 분, 새로 온 분이 숫자로 보이고, 누르면 이름이 나옵니다.</p></div>
+    <div><h3>작년 이맘때와 나란히</h3><p>주마다 나온 수를 작년과 겹쳐 봅니다. 설과 추석 주일도 표시해 줄어든 까닭을 알 수 있습니다.</p></div>
+    <div><h3>연말 보고도 바로</h3><p>반마다 출석률과 학년별 인원까지, 한 해 돌아보기를 인쇄해 회의에 가져갑니다.</p></div>
+  </div>
+</div></section>
+
 <section class="band roles" id="roles"><div class="in">
   <h2>로그인하면, 내가 챙길 일부터</h2>
   <p class="lede">담임목사부터 교인까지, 저마다 필요한 것이 먼저 나옵니다. 역할을 눌러 보세요.</p>
@@ -252,7 +265,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 {
 const R = [
   { n: "담임목사", h: "전도의 열매가 이어지는 모습까지", l: ["한 분이 인도한 분, 그분이 또 인도한 분을 세 대까지", "교회 전체를 별자리처럼 보는 우주맵", "모든 다락방 일지, 기도제목, 심방"], no: "헌금은 재정 명단에 없으면 담임목사에게도 보이지 않습니다.", s: "oikos-fruit.jpg" },
-  { n: "부장", h: "부서 형편을 한 화면에서", l: ["주마다 나온 수를 작년과 겹쳐 보는 그래프", "반마다 출석률과 학년별 인원", "숫자를 누르면 바로 나오는 이름"], no: "다른 부서의 출석과 교인은 보이지 않습니다.", s: "oikos-dept.jpg" },
+  { n: "부장", h: "부서 형편을 한 화면에서", l: ["3주 이상 빠진 분을 누르면 이름이 바로", "이름을 누르면 교인 카드로", "아직 출석을 넣지 않은 반도 표시"], no: "다른 부서의 출석과 교인은 보이지 않습니다.", s: "oikos-dept.jpg?v=2" },
   { n: "반 담임", h: "누가 나왔고 누가 빠졌는지 바로", l: ["이름을 누르면 끝나는 휴대폰 출석부", "이름 옆 점으로 보는 최근 여덟 번 출석", "잇달아 빠진 아이는 눌러서 연락"], no: "다른 반 학생은 보이지 않습니다.", s: "oikos-attend.jpg?v=2", m: 1 },
   { n: "순장", h: "기도제목이 응답될 때까지 함께", l: ["순원마다 적는 기도제목과 응답", "모임 출석 흐름과 다락방 일지", "교역자에게 보내는 도움 요청"], no: "맡은 다락방 밖의 교적은 열리지 않습니다.", s: "oikos-cell.jpg", m: 1 },
   { n: "재정부장", h: "한 해 살림이 얼마 남았는지 바로", l: ["예산을 넘은 항목을 맨 위에", "넘어온 돈, 들어온 돈, 쓴 돈, 남은 돈을 한 장에", "통장과 장부를 견주어 확정하는 연말 결산"], no: "재정은 교적과 다른 문으로 들어갑니다.", s: "oikos-year.jpg?v=2" },
