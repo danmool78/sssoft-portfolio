@@ -57,6 +57,22 @@ h1{font-size:clamp(35px,5vw,60px)}
 .play.g span{background:var(--green)}
 .play.g:hover span{background:#175236}
 iframe.play{cursor:auto;background:#000}
+/* 역할별 사용법 — 누르면 창에서 튼다(세로 영상은 폰 화면 그대로) */
+.howto{margin-top:clamp(44px,5vw,64px);font-size:24px}
+.clips{list-style:none;padding:0;margin-top:20px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 24px}
+.clip{display:grid;text-decoration:none}
+.clip img{width:100%;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);border-radius:12px;margin-bottom:12px}
+.clip:hover strong{text-decoration:underline;text-underline-offset:4px}
+.clip:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
+.clip .who{color:var(--blue);font-size:15px;font-weight:700}
+.clip strong{font-size:18px;line-height:1.4}
+.clip .t{white-space:nowrap}
+.clip .what{color:var(--sub);font-size:15px;margin-top:4px}
+.player{margin:auto;padding:0;border:0;background:none;max-width:none;max-height:none}
+.player::backdrop{background:rgba(5,7,22,.86)}
+.player video{display:block;width:min(1180px,94vw);max-height:calc(100dvh - 110px);background:#000;border-radius:12px}
+.player.tall video{width:auto;max-width:94vw;height:calc(100dvh - 110px)}
+.player button{display:block;margin:14px auto 0;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#fff;color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
 /* 교역자 — 내 화면을 크게 */
 .pastor{background:var(--night);color:#fff}
 .pastor .lede,.pastor .do p{color:#c9cdea}
@@ -105,14 +121,14 @@ iframe.play{cursor:auto;background:#000}
 .ask .btns{margin:0}
 footer{background:var(--night);color:#b9bede;font-size:14px;padding:32px max(5vw,20px)}
 footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
-@media(max-width:820px){
+@media(max-width:820px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}
  .view,.care .in,.doors,.films{grid-template-columns:minmax(0,1fr)}
  .do,.flow{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  .sky{width:100%;right:0;height:320px;object-position:58% 45%;-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
  .say{padding-top:270px;padding-bottom:64px}
  .cap{display:none}
 }
-@media(max-width:520px){.play img{transform:translateY(-9%)}.play span{min-height:44px;bottom:5%;font-size:16px}.do,.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow{gap:16px}.btns .btn{flex:1 1 100%;justify-content:center}}
+@media(max-width:520px){.clips{gap:18px;grid-template-columns:minmax(0,1fr)}.clip{grid-template-columns:132px minmax(0,1fr);column-gap:14px;align-content:start}.clip img{grid-row:1/4;margin:0}.play img{transform:translateY(-9%)}.play span{min-height:44px;bottom:5%;font-size:16px}.do,.flow{grid-template-columns:minmax(0,1fr);gap:26px}.flow{gap:16px}.btns .btn{flex:1 1 100%;justify-content:center}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -141,6 +157,17 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
     <div><a class="play" data-v="1257760133" title="오이코스 교적 소개 영상" href="https://vimeo.com/1257760133" target="_blank" rel="noopener"><img src="/gallery/oikos-video.jpg" alt="" width="1280" height="720"><span>▶ 교적 영상 보기</span></a><h3>오이코스 교적</h3><p>교적과 교인 앱, 출석을 잇는 방법. 4분 30초</p></div>
     <div><a class="play g" data-v="1257760818" title="오이코스 재정 소개 영상" href="https://vimeo.com/1257760818" target="_blank" rel="noopener"><img src="/gallery/oikos-video-fin.jpg" alt="" width="1280" height="720"><span>▶ 재정 영상 보기</span></a><h3>오이코스 재정</h3><p>헌금 계수부터 연말 결산과 감사까지. 3분 56초</p></div>
   </div>
+  <h3 class="howto">맡은 일에 맞는 사용법</h3>
+  <p class="lede">1~2분이면 봅니다. 종이로 나눠 주시려면 역할마다 A4 한 장인 <a href="https://oikos-church.pages.dev/guide/" target="_blank" rel="noopener">사용 설명</a>을 인쇄하세요.</p>
+  <ul class="clips">
+    <li><a class="clip" href="/oikos/v/start.mp4"><img src="/oikos/v/start.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">처음 만나기</span><strong>우리 교회 교적, 한눈에 보기</strong><span class="what">로그인과 첫 화면. <span class="t">1분 27초</span></span></a></li>
+    <li><a class="clip tall" href="/oikos/v/app.mp4"><img src="/oikos/v/app.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">교인</span><strong>내 손안의 교회</strong><span class="what">소식, 출석 QR, 장소 예약. <span class="t">1분 17초</span></span></a></li>
+    <li><a class="clip tall" href="/oikos/v/cell.mp4"><img src="/oikos/v/cell.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">순장</span><strong>다락방 출석과 일지</strong><span class="what">출석, 일지, 기도제목과 도움 요청. <span class="t">1분 32초</span></span></a></li>
+    <li><a class="clip tall" href="/oikos/v/class.mp4"><img src="/oikos/v/class.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">반 교사</span><strong>우리 반 출석과 돌봄</strong><span class="what">출석, 결석한 학생 연락, 반 일지. <span class="t">1분 21초</span></span></a></li>
+    <li><a class="clip" href="/oikos/v/dept.mp4"><img src="/oikos/v/dept.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">부장</span><strong>부서 출석과 돌봄 살피기</strong><span class="what">반별 출석, 오래 빠진 학생, 도움 요청. <span class="t">1분 13초</span></span></a></li>
+    <li><a class="clip" href="/oikos/v/visit.mp4"><img src="/oikos/v/visit.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">교역자·직원</span><strong>심방과 교인 등록</strong><span class="what">오늘 할 일, 심방, 새 교인 등록. <span class="t">1분 55초</span></span></a></li>
+    <li><a class="clip" href="/oikos/v/finance.mp4"><img src="/oikos/v/finance.jpg" alt="" width="960" height="540" loading="lazy"><span class="who">재정</span><strong>계수부터 월 마감까지</strong><span class="what">헌금 계수, 은행 입금, 월 보고. <span class="t">1분 38초</span></span></a></li>
+  </ul>
 </div></section>
 
 <section class="band pastor" id="pastor"><div class="in">
@@ -197,7 +224,8 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
     <div><dt>교회마다 따로</dt><dd>교회끼리는 데이터베이스에서부터 나뉘어 서로 아무것도 보이지 않습니다.</dd></div>
     <div><dt>깊은 기록은 맡은 분에게만</dt><dd>일지, 기도제목, 심방 기록은 그 일을 맡은 분과 담임목사에게만 열립니다.</dd></div>
     <div><dt>열어 본 기록이 남습니다</dt><dd>누가 어떤 교인의 정보를 열었는지, 누가 무엇을 고쳤는지 남습니다.</dd></div>
-    <div><dt>1,870가지 자동 시험</dt><dd>권한과 돈 계산이 어긋나지 않는지 고칠 때마다 시험을 돌립니다.</dd></div>
+    <div><dt>동의를 받고, 거둘 수 있게</dt><dd>교인이 앱에서 직접 동의하고 거둡니다. 문자는 동의한 분에게만 보냅니다.</dd></div>
+    <div><dt>2,848가지 자동 시험</dt><dd>권한과 돈 계산이 어긋나지 않는지 고칠 때마다 시험을 돌립니다.</dd></div>
   </dl>
 </div></section>
 
@@ -216,12 +244,15 @@ footer .in{display:flex;flex-wrap:wrap;gap:6px 20px}
 </div></section>
 </main>
 
+<dialog class="player" aria-label="사용법 영상"><video controls playsinline preload="none"></video><button type="button">닫기</button></dialog>
+
 <footer><div class="in"><span>상호 에스에스소프트(SSSOFT)</span><span>대표 김성수</span><span>사업자등록번호 772-01-03846</span><span>전화 <a href="tel:042-670-7577">042-670-7577</a></span><span>이메일 <a href="mailto:sssoft1004@gmail.com">sssoft1004@gmail.com</a></span><span><a href="/apps/oikos/">기능 자세히 보기</a></span></div></footer>
 
 <script>
 {
 const R = [
   { n: "담임목사", h: "전도의 열매가 이어지는 모습까지", l: ["한 분이 인도한 분, 그분이 또 인도한 분을 세 대까지", "교회 전체를 별자리처럼 보는 우주맵", "모든 다락방 일지, 기도제목, 심방"], no: "헌금은 재정 명단에 없으면 담임목사에게도 보이지 않습니다.", s: "oikos-fruit.jpg" },
+  { n: "부장", h: "부서 형편을 한 화면에서", l: ["주마다 나온 수를 작년과 겹쳐 보는 그래프", "반마다 출석률과 학년별 인원", "숫자를 누르면 바로 나오는 이름"], no: "다른 부서의 출석과 교인은 보이지 않습니다.", s: "oikos-dept.jpg" },
   { n: "반 담임", h: "누가 나왔고 누가 빠졌는지 바로", l: ["이름을 누르면 끝나는 휴대폰 출석부", "이름 옆 점으로 보는 최근 여덟 번 출석", "잇달아 빠진 아이는 눌러서 연락"], no: "다른 반 학생은 보이지 않습니다.", s: "oikos-attend.jpg?v=2", m: 1 },
   { n: "순장", h: "기도제목이 응답될 때까지 함께", l: ["순원마다 적는 기도제목과 응답", "모임 출석 흐름과 다락방 일지", "교역자에게 보내는 도움 요청"], no: "맡은 다락방 밖의 교적은 열리지 않습니다.", s: "oikos-cell.jpg", m: 1 },
   { n: "재정부장", h: "한 해 살림이 얼마 남았는지 바로", l: ["예산을 넘은 항목을 맨 위에", "넘어온 돈, 들어온 돈, 쓴 돈, 남은 돈을 한 장에", "통장과 장부를 견주어 확정하는 연말 결산"], no: "재정은 교적과 다른 문으로 들어갑니다.", s: "oikos-year.jpg?v=2" },
@@ -235,6 +266,17 @@ const show = i => tabs.forEach((b, j) => { b.setAttribute("aria-selected", i ===
 tabs.forEach((b, i) => b.onclick = () => show(i));
 pick.onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (tabs.indexOf(document.activeElement) + d + tabs.length) % tabs.length; show(i); tabs[i].focus(); };
 show(0);
+const box = document.querySelector(".player"), vid = box.querySelector("video");
+document.querySelectorAll("a.clip").forEach(a => a.onclick = e => {
+  if (!box.showModal || e.ctrlKey || e.metaKey || e.shiftKey) return;   // 오래된 브라우저·새 탭은 주소로 그대로
+  e.preventDefault();
+  box.classList.toggle("tall", a.classList.contains("tall"));
+  box.setAttribute("aria-label", a.querySelector("strong").textContent);
+  vid.src = a.href; box.showModal(); vid.play().catch(() => {});
+});
+box.querySelector("button").onclick = () => box.close();
+box.onclick = e => { if (e.target === box) box.close(); };
+box.onclose = () => { vid.pause(); vid.removeAttribute("src"); vid.load(); };
 document.querySelectorAll("a.play").forEach(a => a.onclick = e => {
   e.preventDefault();
   const f = document.createElement("iframe");
