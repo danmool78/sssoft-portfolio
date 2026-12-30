@@ -74,6 +74,7 @@ videos?[{src,poster?,label,wide?}](영상이 여럿일 때 video 대신, 적은 
 (가지 = gaji 저장소, 사이트 https://gaji-lab.web.app — 고등학교 실험 동아리 연구 관리 도구, 첫 화면 '체험해 보기'로 예시 동아리를 캡처, 영상은 저장소 public/intro의 소개·쇼츠 mp4를 줄여 public/gaji-*.mp4로.
 (그 길 = the-way-jesus.web.app 저장소, 사이트 주소는 https://thewaymap.org, 비전 퀘스트 = team-esc 저장소. 화면은 실제 사이트를 Playwright로 캡처한다.
 비전 퀘스트는 https://team-esc.web.app/?demo 로 로그인 없이 가짜 참가자 화면을 볼 수 있다.
+비전 퀘스트 홍보영상(public/visionquest-film.mp4, 720p)의 원본(장면·음악·스크립트·1080p 완성본)과 화면 찍는 스크립트는 team-esc 저장소(비공개) _src/film/에 있다 — README.md에 다시 만드는 순서. 화면은 2026-12 새 지도로 다시 찍었다(색 보정 없음).
 비전 퀘스트 '실전 기록'은 2026-10-31 전주 한옥마을 게임 Q9A54의 실제 자료(`firebase database:get /games/Q9A54 --project team-esc`)에서 센 숫자다.
 참가자 사진은 쓰지 않고 그림으로 다시 그렸다: shots/visionquest-scene.jpg, gallery/visionquest-jeonju.jpg.
 장면 그림 원본은 design/visionquest-scene.html (Chrome 헤드리스로 1600×900 캡처, ?card 를 붙이면 카드용 1160×750))
