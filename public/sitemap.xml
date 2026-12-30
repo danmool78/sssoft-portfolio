@@ -4,7 +4,7 @@
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://sssoft-idea.web.app/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://sssoft-idea.web.app/og-image.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/campmaster-m.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/starfarer-d.png</image:loc></image:image>
@@ -33,8 +33,16 @@
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/apps/campmaster/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/campmaster-m.png</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-bus.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-dashboard.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-group.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-room.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-table.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-carpool.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-board.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-expense.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-badge-1.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/campmaster-badge-2.png</image:loc></image:image>
   </url>
@@ -65,11 +73,12 @@
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/apps/oikos/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/oikos-app-d.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/oikos-app-m.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-sky.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-desk-long.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-dept-long.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-person.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-fin.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-fin-graph.jpg</image:loc></image:image>
@@ -193,15 +202,15 @@
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/apps/visionquest/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/visionquest-m.png</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/shots/visionquest-scene.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-buildings.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-phones.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-desk.jpg</image:loc></image:image>
+    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-bus.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-jeonju.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-start.jpg</image:loc></image:image>
-    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-phones.jpg</image:loc></image:image>
-    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-buildings.jpg</image:loc></image:image>
-    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-phones2.jpg</image:loc></image:image>
-    <image:image><image:loc>https://sssoft-idea.web.app/gallery/visionquest-bus.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/apps/gaji/</loc>
@@ -217,17 +226,17 @@
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/oikos/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-space.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-desk-long.jpg</image:loc></image:image>
     <image:image><image:loc>https://sssoft-idea.web.app/gallery/oikos-fin.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/contract.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
   <url>
     <loc>https://sssoft-idea.web.app/maintenance.html</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-11-04</lastmod>
   </url>
 </urlset>
